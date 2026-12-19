@@ -48,7 +48,7 @@ Word overlap reliably catches a citation that points at the wrong place. It can'
 
 ## Install
 
-The remote endpoint is live at `https://mcp.zoebnomi.com/mcp` (health: https://mcp.zoebnomi.com/health). The npm package is **not published yet**, so the `npx zoebnomi` lines work once it is; until then use the remote endpoint or the local build (see Develop).
+The remote endpoint is live at `https://mcp.zoebnomi.com/mcp` (health: https://mcp.zoebnomi.com/health). The `npx zoebnomi` lines run the npm package `zoebnomi`; the remote endpoint needs no install.
 
 **Claude Code**
 
@@ -72,7 +72,7 @@ claude mcp add --transport http zoebnomi https://mcp.zoebnomi.com/mcp
 
 or use the install link `cursor://anysphere.cursor-deeplink/mcp/install?name=zoebnomi&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInpvZWJub21pIiwibWNwIl19`.
 
-**MCP Registry**: listed as `io.github.zoeb-nomi/zoebnomi` once published ([server.json](server.json)).
+**MCP Registry**: listed as `io.github.zoeb-nomi/zoebnomi` ([server.json](server.json)): the npm package for stdio and the remote endpoint.
 
 **Claude Skill**: [skill/evals-the-zoeb-way](skill/evals-the-zoeb-way/SKILL.md) covers golden datasets, judge calibration and the citation check. In Claude Code, copy the folder to `~/.claude/skills/`. In claude.ai, zip the folder and upload it under Customize > Skills.
 
