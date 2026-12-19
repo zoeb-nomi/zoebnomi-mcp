@@ -1,7 +1,6 @@
 {
   "name": "zoebnomi",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -15,7 +14,7 @@
   "description": "Zoeb Nomi as tools: a CrossSource citation checker, a claim verifier for zoebnomi.com, and a JD-to-evidence map. MCP server + CLI.",
   "license": "MIT",
   "author": "Zoeb Nomi (https://www.zoebnomi.com)",
-  "homepage": "https://www.zoebnomi.com",
+  "homepage": "https://www.zoebnomi.com/mcp/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zoeb-nomi/zoebnomi-mcp.git"
@@ -43,6 +42,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && chmod +x dist/cli.js dist/stdio.js",
+    "prepublishOnly": "npm run build && npm test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test test/*.test.ts",
     "eval": "node eval/run-eval.ts",
