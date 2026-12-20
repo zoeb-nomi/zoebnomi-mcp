@@ -122,14 +122,14 @@ npm run build
 npm run worker:dry-run && node scripts/smoke.ts bundle .wrangler-dry/worker.js
 ```
 
-- `npm test`: 39 tests. They cover the tools and the MCP client end to end, over the in-memory/stdio path and over Streamable HTTP through the Worker handler, plus MCP sampling. Live behaviour is tested against a fake site: a new note is found and listed, a changed number drops the curated claim, a dead site falls back to the snapshot, and contact lines are redacted. House rules are tests too: every quote must be on the site, and there must be no dashes, banned overstatements or personal details.
+- `npm test`: 46 tests. They cover the tools and the MCP client end to end, over the in-memory/stdio path and over Streamable HTTP through the Worker handler, plus MCP sampling. Live behaviour is tested against a fake site: a new note is found and listed, a changed number drops the curated claim, a dead site falls back to the snapshot, and contact lines are redacted. House rules are tests too: every quote must be on the site, and there must be no dashes, banned overstatements or personal details.
 - `npm run worker:dry-run` bundles the Worker without contacting Cloudflare. The smoke script then lists and calls every tool and reads every resource against that bundle.
 - Deploys: Cloudflare Workers Builds deploys `main` to `mcp.zoebnomi.com` after `npm ci && npm test` pass; a failing test stops the deploy. Rollback is the previous version in the Worker's Deployments.
 - `node scripts/smoke.ts https://mcp.zoebnomi.com` is the post-deploy check. `GET https://mcp.zoebnomi.com/health` is the heartbeat.
 - `npx @modelcontextprotocol/inspector --cli node dist/stdio.js --method tools/list` runs the official Inspector against the stdio build.
 - `npm run snapshot` refreshes the fallback snapshot. If a curated quote has left the site, `npm test` then fails; live, `/health` shows it under `curated_dropped`.
 
-Layout: `src/server.ts` (tools and resources), `src/worker.ts` (Cloudflare Worker: `/mcp` stateless Streamable HTTP, `/health`), `src/stdio.ts`, `src/cli.ts`, `src/site.ts` (live read, cache, fallback, redaction), `src/siteindex.ts` (parses the site into quotable entries, layers the curated claims), `src/citations.ts`, `src/verify.ts`, `src/fit.ts`, `src/data/claims.ts` (curated claims), `src/data/snapshot.ts` (generated fallback), `eval/`, `skill/`.
+Layout: `src/server.ts` (tools and resources), `src/worker.ts` (Cloudflare Worker: `/mcp` stateless Streamable HTTP, `/health`), `src/discovery.ts` (robots.txt, favicon, glama.json, server card, security.txt), `src/stdio.ts`, `src/cli.ts`, `src/site.ts` (live read, cache, fallback, redaction), `src/siteindex.ts` (parses the site into quotable entries, layers the curated claims), `src/citations.ts`, `src/verify.ts`, `src/fit.ts`, `src/data/claims.ts` (curated claims), `src/data/snapshot.ts` (generated fallback), `eval/`, `skill/`.
 
 ## Provenance and limits
 
