@@ -8,6 +8,7 @@ import { SNAPSHOT_DATE } from './data/snapshot.ts';
 import { currentIndex } from './siteindex.ts';
 import { PROFILE, VERSION } from './content.ts';
 import { buildServer } from './server.ts';
+import { discovery } from './discovery.ts';
 
 // Open CORS on purpose: public, read-only, no cookies or credentials.
 const CORS = {
@@ -60,6 +61,12 @@ export async function handle(req: Request, env: Env = {}): Promise<Response> {
   if (url.pathname === '/.well-known/openai-apps-challenge') {
     const token = env.OPENAI_APPS_CHALLENGE?.trim();
     return token ? new Response(token, { headers: { 'content-type': 'text/plain' } }) : new Response('Not found\n', { status: 404 });
+  }
+
+  // GET/HEAD only for the static discovery files.
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    const d = discovery(url.pathname, url.origin);
+    if (d) return withCors(req.method === 'HEAD' ? new Response(null, { status: d.status, headers: d.headers }) : d);
   }
 
   if (url.pathname === '/health') {
@@ -119,7 +126,9 @@ export async function handle(req: Request, env: Env = {}): Promise<Response> {
     );
   }
 
-  return withCors(new Response('Not found\n', { status: 404 }));
+  // Plain, fast 404. This server has no sign-in and is not an A2A agent, so /.well-known/oauth-*,
+  // agent-card.json, agent.json and ai-catalog.json are meant to land here.
+  return withCors(new Response('Not found\n', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } }));
 }
 
 export default { fetch: (req: Request, env: Env) => handle(req, env) };
